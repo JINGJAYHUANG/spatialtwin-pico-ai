@@ -1,0 +1,21 @@
+{
+  "name": "SpatialTwin-AI — Volumetric MEP & AI Factory Clash Workbench",
+  "short_name": "SpatialTwin-AI",
+  "description": "PICO OS 6 WebSpatial + WebXR Multi-Window Volumetric 3D BIM Clash Detection & AI Reroute Agent",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone"],
+  "background_color": "#060b16",
+  "theme_color": "#00d4ff",
+  "xr_main_scene": {
+    "default_size": {
+      "width": 1.65,
+      "height": 0.98,
+      "depth": 0.65
+    },
+    "resizability": {
+      "min_width": 1.1,
+      "min_height": 0.72
+    }
+  }
+}

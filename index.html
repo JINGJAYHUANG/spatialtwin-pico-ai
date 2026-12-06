@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en" enable-xr>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SpatialTwin-AI — PICO OS 6 Volumetric 3D BIM &amp; MEP Clash Workbench</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <style>
+    :root {
+      --bg-void: #050914;
+      --glass: rgba(15, 23, 42, 0.76);
+      --border: rgba(56, 189, 248, 0.34);
+      --cyan: #00d4ff;
+      --amber: #f59e0b;
+      --danger: #ef4444;
+      --emerald: #10b981;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Inter, system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background: radial-gradient(circle at 50% 18%, #0d223d 0%, var(--bg-void) 72%);
+      perspective: 1400px;
+      overflow-x: hidden;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      padding: 0.85rem 1.6rem;
+      border-bottom: 1px solid var(--border);
+      background: rgba(6, 12, 26, 0.82);
+      backdrop-filter: blur(16px);
+      --xr-back: 28px;
+      --xr-background-material: translucent;
+    }
+    h1 { margin: 0; font-size: 1.2rem; letter-spacing: 0.02em; }
+    .sub { font-size: 0.8rem; color: var(--muted); margin-top: 0.18rem; }
+    .toolbar { display: flex; gap: 0.55rem; align-items: center; flex-wrap: wrap; }
+    button {
+      background: linear-gradient(135deg, #0284c7, #00d4ff);
+      color: #03111f;
+      border: none;
+      border-radius: 8px;
+      padding: 0.48rem 0.9rem;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    button.secondary {
+      background: rgba(30, 41, 59, 0.85);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    button.emerald {
+      background: linear-gradient(135deg, #059669, #34d399);
+      color: #021c13;
+    }
+    /* PICO OS 6 WebSpatial Curved 3-Window Volumetric Layout */
+    .spatial-cockpit {
+      display: grid;
+      grid-template-columns: 320px 1fr 360px;
+      gap: 1.15rem;
+      padding: 1.15rem 1.5rem;
+      max-width: 1620px;
+      margin: 0 auto;
+      transform-style: preserve-3d;
+    }
+    .spatial-panel {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1rem;
+      backdrop-filter: blur(20px);
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55);
+      --xr-background-material: translucent;
+      transition: transform 0.28s ease;
+    }
+    .wing-left {
+      --xr-back: 44px;
+      transform: translateZ(22px) rotateY(7deg);
+    }
+    .stage-center {
+      --xr-back: 88px;
+      transform: translateZ(42px);
+      display: flex;
+      flex-direction: column;
+    }
+    .wing-right {
+      --xr-back: 56px;
+      transform: translateZ(28px) rotateY(-7deg);
+    }
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.55rem;
+      margin-bottom: 0.7rem;
+    }
+    .kpi {
+      background: rgba(7, 15, 32, 0.82);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 10px;
+      padding: 0.5rem 0.65rem;
+    }
+    .kpi .lbl { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; }
+    .kpi .val { font-size: 1.1rem; font-weight: 800; margin-top: 0.15rem; }
+    canvas#holo-canvas {
+      width: 100%;
+      height: 490px;
+      background: radial-gradient(circle at 50% 45%, #0c1d36 0%, #040812 85%);
+      border-radius: 12px;
+      border: 1px solid rgba(0, 212, 255, 0.28);
+      cursor: grab;
+    }
+    .node-card, .clash-card, .prop-card {
+      background: rgba(8, 15, 30, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 10px;
+      padding: 0.6rem 0.7rem;
+      margin-bottom: 0.5rem;
+      font-size: 0.8rem;
+    }
+    .clash-card { border-left: 3px solid var(--danger); }
+    .prop-card { border-left: 3px solid var(--emerald); }
+    .badge {
+      display: inline-block;
+      padding: 0.12rem 0.45rem;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 700;
+    }
+    .badge-danger { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
+    .badge-ok { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; }
+    .slider-row { display: flex; align-items: center; gap: 0.5rem; font-size: 0.76rem; color: var(--muted); margin-top: 0.55rem; }
+    @media (max-width: 1180px) {
+      .spatial-cockpit { grid-template-columns: 1fr; }
+      .wing-left, .stage-center, .wing-right { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header enable-xr>
+    <div>
+      <h1>SpatialTwin-AI · PICO OS 6 Volumetric 3D BIM &amp; MEP Clash Workbench</h1>
+      <div class="sub">WebSpatial Multi-Panel Z-Depth UI + WebXR Passthrough Hologram + Autonomous 3D MEP Reroute Agent</div>
+    </div>
+    <div class="toolbar">
+      <span id="xr-status" style="font-size:0.78rem;color:var(--cyan);font-weight:600;">PICO Spatial Sim Active (6DoF Orbit + Pinch Raycast)</span>
+      <button id="btn-ai-solve" class="emerald">✨ Run Spatial AI Auto-Reroute</button>
+      <button id="btn-enter-xr" class="secondary">🥽 Enter WebXR Passthrough</button>
+      <button id="btn-export-ifc" class="secondary">Export Spatial Sign-Off JSON</button>
+      <button id="btn-reset-scene" class="secondary">Reset Clashes</button>
+    </div>
+  </header>
+
+  <main class="spatial-cockpit">
+    <!-- Left Spatial Panel: Volumetric Subsystem Layers & Active Clashes -->
+    <aside class="spatial-panel wing-left" enable-xr>
+      <h3 style="margin:0 0 0.55rem;font-size:0.96rem;color:var(--cyan);">1. Spatial Subsystem Inspector</h3>
+      <div id="subsystem-list"></div>
+      <h3 style="margin:0.85rem 0 0.5rem;font-size:0.96rem;color:var(--amber);">Active 3D Clash Matrix</h3>
+      <div id="clash-list"></div>
+    </aside>
+
+    <!-- Center Volumetric Stage -->
+    <section class="spatial-panel stage-center" enable-xr>
+      <div class="kpi-row">
+        <div class="kpi">
+          <div class="lbl">Hall Envelope</div>
+          <div class="val">12.0m × 8.0m × 4.5m</div>
+        </div>
+        <div class="kpi">
+          <div class="lbl">Volumetric Clashes</div>
+          <div class="val" id="kpi-clashes" style="color:var(--danger);">—</div>
+        </div>
+        <div class="kpi">
+          <div class="lbl">AI Reroute Delta</div>
+          <div class="val" id="kpi-cost" style="color:var(--emerald);">$0</div>
+        </div>
+      </div>
+
+      <canvas id="holo-canvas" width="960" height="520"></canvas>
+
+      <div class="slider-row">
+        <span>Drag hologram for 6DoF yaw/pitch · Click any 3D volume to inspect coordinates</span>
+        <label style="margin-left:auto;">Z-Elevation Depth:
+          <input id="z-depth-slider" type="range" min="0" max="80" value="42" />
+        </label>
+      </div>
+    </section>
+
+    <!-- Right Spatial Panel: Multimodal AI Architect Copilot -->
+    <aside class="spatial-panel wing-right" enable-xr>
+      <h3 style="margin:0 0 0.45rem;font-size:0.96rem;color:var(--emerald);">2. Spatial AI Architect Agent</h3>
+      <p style="font-size:0.78rem;color:var(--muted);margin:0 0 0.65rem;">
+        Evaluates NEC-110.26 HV-to-Liquid isolation (≥0.30m), IBC-2024 steel sleeve tolerances, and synthesizes minimum-cost 3D reroute vectors <code>(Δx, Δy, Δz)</code>.
+      </p>
+      <div id="ai-log" style="margin-bottom:0.75rem;"></div>
+      <h4 style="margin:0.65rem 0 0.4rem;font-size:0.86rem;">Selected 3D Volume Telemetry</h4>
+      <div id="selected-telemetry" class="node-card" style="color:var(--muted);">
+        Pinch or click a 3D beam, busway, coolant manifold, or rack in the hologram.
+      </div>
+    </aside>
+  </main>
+
+  <script type="module" src="./src/app.mjs"></script>
+</body>
+</html>

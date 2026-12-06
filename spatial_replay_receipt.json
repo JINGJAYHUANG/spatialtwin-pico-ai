@@ -1,0 +1,232 @@
+{
+  "verifiedAtUtc": "2026-11-19T01:08:32.477Z",
+  "plan": {
+    "initialClashCount": 4,
+    "finalClashCount": 0,
+    "allResolved": true,
+    "totalRerouteCostUsd": 1208.25,
+    "initialClashes": [
+      {
+        "clashId": "CLASH-2",
+        "elementA": "BEAM-S1",
+        "elementB": "HVAC-MAKEUP-01",
+        "subsystemPair": "STRUCTURAL_STEEL × HVAC_DUCT",
+        "signedDistanceM": -0.34,
+        "requiredClearanceM": 0.04,
+        "deficitM": 0.38,
+        "kind": "HARD_GEOMETRIC_OVERLAP",
+        "severity": "HARD_STRUCTURAL_CLASH",
+        "standardCode": "SMACNA Duct-Beam Envelope",
+        "hotspot3d": [
+          0.2,
+          3.325,
+          1.78
+        ]
+      },
+      {
+        "clashId": "CLASH-1",
+        "elementA": "BEAM-N1",
+        "elementB": "CDU-LOOP-SUPPLY",
+        "subsystemPair": "STRUCTURAL_STEEL × LIQUID_COOLING",
+        "signedDistanceM": -0.05,
+        "requiredClearanceM": 0.05,
+        "deficitM": 0.1,
+        "kind": "HARD_GEOMETRIC_OVERLAP",
+        "severity": "HARD_STRUCTURAL_CLASH",
+        "standardCode": "IBC-2024 Pipe Sleeve Tolerance",
+        "hotspot3d": [
+          -0.3,
+          3.215,
+          -1.19
+        ]
+      },
+      {
+        "clashId": "CLASH-3",
+        "elementA": "HV-BUS-480V",
+        "elementB": "CDU-LOOP-SUPPLY",
+        "subsystemPair": "HV_BUSWAY × LIQUID_COOLING",
+        "signedDistanceM": 0,
+        "requiredClearanceM": 0.3,
+        "deficitM": 0.3,
+        "kind": "CLEARANCE_CODE_VIOLATION",
+        "severity": "CRITICAL_ARC_HAZARD",
+        "standardCode": "NEC-110.26 / Liquid-HV Isolation",
+        "hotspot3d": [
+          -0.7,
+          2.965,
+          -1.165
+        ]
+      },
+      {
+        "clashId": "CLASH-4",
+        "elementA": "HV-BUS-480V",
+        "elementB": "HVAC-MAKEUP-01",
+        "subsystemPair": "HV_BUSWAY × HVAC_DUCT",
+        "signedDistanceM": 0.132,
+        "requiredClearanceM": 0.18,
+        "deficitM": 0.048,
+        "kind": "CLEARANCE_CODE_VIOLATION",
+        "severity": "THERMAL_CLEARANCE_VIOLATION",
+        "standardCode": "NEC-368 Busway Thermal Clearance",
+        "hotspot3d": [
+          -0.2,
+          3.075,
+          0.305
+        ]
+      }
+    ],
+    "proposals": [
+      {
+        "elementId": "HVAC-MAKEUP-01",
+        "label": "Supply Air Trunk Duct (900x450mm)",
+        "deltaM": [
+          0,
+          -0.52,
+          0.38
+        ],
+        "newCenter": [
+          0.4,
+          2.78,
+          2.14
+        ],
+        "displacementM": 0.644,
+        "estCostUsd": 591.24,
+        "resolvedClashIds": [
+          "CLASH-2",
+          "CLASH-4"
+        ]
+      },
+      {
+        "elementId": "CDU-LOOP-SUPPLY",
+        "label": "CDU Direct-to-Chip Coolant Manifold (DN100)",
+        "deltaM": [
+          0,
+          0.32,
+          -0.38
+        ],
+        "newCenter": [
+          -0.6,
+          3.4,
+          -1.56
+        ],
+        "displacementM": 0.497,
+        "estCostUsd": 617.01,
+        "resolvedClashIds": [
+          "CLASH-1",
+          "CLASH-2"
+        ]
+      }
+    ],
+    "resolvedScene": [
+      {
+        "id": "BEAM-N1",
+        "label": "Primary Roof Girder N1 (W18x50)",
+        "subsystem": "STRUCTURAL_STEEL",
+        "center": [
+          0,
+          3.35,
+          -1.2
+        ],
+        "size": [
+          10.4,
+          0.42,
+          0.34
+        ],
+        "movable": false,
+        "costPerMeterUsd": 0,
+        "color": "#64748b"
+      },
+      {
+        "id": "BEAM-S1",
+        "label": "Primary Roof Girder S1 (W18x50)",
+        "subsystem": "STRUCTURAL_STEEL",
+        "center": [
+          0,
+          3.35,
+          1.8
+        ],
+        "size": [
+          10.4,
+          0.42,
+          0.34
+        ],
+        "movable": false,
+        "costPerMeterUsd": 0,
+        "color": "#64748b"
+      },
+      {
+        "id": "RACK-ROW-A",
+        "label": "8xGB200 NVL72 Liquid Pod Row A",
+        "subsystem": "COMPUTE_RACK",
+        "center": [
+          -1.4,
+          1.15,
+          0.2
+        ],
+        "size": [
+          5.6,
+          2.3,
+          1.2
+        ],
+        "movable": false,
+        "costPerMeterUsd": 0,
+        "color": "#0ea5e9"
+      },
+      {
+        "id": "HV-BUS-480V",
+        "label": "800A Overhead 480V Busway Feeder",
+        "subsystem": "HV_BUSWAY",
+        "center": [
+          -0.8,
+          2.85,
+          -1.15
+        ],
+        "size": [
+          7.2,
+          0.24,
+          0.26
+        ],
+        "movable": true,
+        "costPerMeterUsd": 1450,
+        "color": "#f59e0b"
+      },
+      {
+        "id": "CDU-LOOP-SUPPLY",
+        "label": "CDU Direct-to-Chip Coolant Manifold (DN100)",
+        "subsystem": "LIQUID_COOLING",
+        "center": [
+          -0.6,
+          3.4,
+          -1.56
+        ],
+        "size": [
+          6.8,
+          0.22,
+          0.22
+        ],
+        "movable": true,
+        "costPerMeterUsd": 920,
+        "color": "#06b6d4"
+      },
+      {
+        "id": "HVAC-MAKEUP-01",
+        "label": "Supply Air Trunk Duct (900x450mm)",
+        "subsystem": "HVAC_DUCT",
+        "center": [
+          0.4,
+          2.78,
+          2.14
+        ],
+        "size": [
+          0.9,
+          0.45,
+          5.4
+        ],
+        "movable": true,
+        "costPerMeterUsd": 680,
+        "color": "#10b981"
+      }
+    ],
+    "spatialSummary": "Resolved 4/4 3D clashes across 2 MEP reroutes ($1,208.25 est. delta)."
+  }
+}
